@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MP XMAS LUNCH Announcement</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #0b1220, #1f2937);
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border-radius: 18px;
+      padding: 28px;
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.45);
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: normal;
+      color: #cbd5f5;
+      margin-bottom: 20px;
+    }
+
+    .poster {
+      width: 100%;
+      border-radius: 14px;
+      margin: 18px 0 24px;
+      object-fit: cover;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    .buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    button {
+      flex: 1;
+      padding: 14px 0;
+      font-size: 16px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .yes {
+      background: #22c55e;
+      color: #052e16;
+    }
+
+    .yes:hover {
+      background: #16a34a;
+    }
+
+    .no {
+      background: #ef4444;
+      color: #450a0a;
+    }
+
+    .no:hover {
+      background: #dc2626;
+    }
+
+    .result {
+      margin-top: 22px;
+      font-size: 18px;
+      font-weight: bold;
+      display: none;
+      color: #facc15;
+    }
+
+    footer {
+      margin-top: 26px;
+      font-size: 13px;
+      color: #9ca3af;
+    }
+    /* Snow animation */
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: white;
+      font-size: 14px;
+      user-select: none;
+      pointer-events: none;
+      animation: fall linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+      }
+    }
+
+    /* Festive accents */
+    h1 {
+      color: #facc15;
+      text-shadow: 0 0 10px rgba(250,204,21,0.4);
+    }
+
+    .card {
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Snowflakes -->
+  <script>
+    const snowflakes = 40;
+    for (let i = 0; i < snowflakes; i++) {
+      const snow = document.createElement('div');
+      snow.className = 'snowflake';
+      snow.innerHTML = '❄';
+      snow.style.left = Math.random() * 100 + 'vw';
+      snow.style.animationDuration = (5 + Math.random() * 10) + 's';
+      snow.style.fontSize = (10 + Math.random() * 16) + 'px';
+      snow.style.opacity = Math.random();
+      document.body.appendChild(snow);
+    }
+  </script>
+
+  <div class="card">
+    <h1>MP XMAS LUNCH Confirmed</h1>
+    <h2>Swensen’s Unlimited Buffet · VivoCity</h2>
+
+    <!-- Poster image -->
+    <div class="poster" style="display:flex;flex-direction:column;justify-content:center;align-items:center;padding:36px;background:rgba(255,255,255,0.06);border:1px dashed rgba(255,255,255,0.3);color:#ffffff;">
+        <div style="font-size:30px;font-weight:bold;margin-bottom:6px;">🎄 Swensen’s 🎄</div>
+        <div style="font-size:20px;letter-spacing:1px;margin-bottom:10px;">Unlimited Buffet Lunch</div>
+        <div style="font-size:14px;opacity:0.9;">📍 VivoCity · Singapore</div>
+        <div style="margin-top:18px;font-size:16px;">☃️ 🍨 🎅 🎄</div>
+        <div style="margin-top:10px;font-size:12px;opacity:0.8;">Seasonal Calories Do Not Count</div>
+      </div>
+        <div style="font-size:20px;letter-spacing:1px;margin-bottom:14px;">Unlimited Buffet Lunch</div>
+        <div style="font-size:14px;opacity:0.9;">VivoCity · Singapore</div>
+        <div style="margin-top:20px;font-size:12px;opacity:0.8;">Eat First. Regret Later.</div>
+      </div>
+
+    <p>Please confirm your attendance:</p>
+
+    <div class="buttons">
+      <button class="yes" onclick="agree()">YES</button>
+      <button class="no" onclick="noChoice()">NO</button>
+    </div>
+
+    <div class="result" id="result"></div>
+
+    <footer>
+      HR Department · Mandatory Fun Initiative · 2025
+    </footer>
+  </div>
+
+  <script>
+    function agree() {
+      const result = document.getElementById('result');
+      result.style.display = 'block';
+      result.textContent = 'Attendance confirmed. Wise decision.';
+    }
+
+    function noChoice() {
+      const result = document.getElementById('result');
+      result.style.display = 'block';
+      result.textContent = 'You have selected NO. Unfortunately, you do not have a choice. Attendance confirmed.';
+    }
+  </script>
+
+</body>
+</html>
